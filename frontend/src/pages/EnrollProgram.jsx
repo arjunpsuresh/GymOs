@@ -233,7 +233,7 @@ const EnrollProgram = () => {
             disabled={loading}
             sx={{ borderRadius: 3, py: 1.5, fontWeight: 'bold', textTransform: 'none', border: '2px solid' }}
           >
-            {loading ? "Redirecting..." : "Pay with Credit/Debit Card"}
+            {loading ? "Redirecting..." : "Pay now"}
           </Button>
         </Box>
       </Paper>

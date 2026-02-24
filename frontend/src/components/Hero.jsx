@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { FaArrowRight, FaPlay } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 
 function Hero() {
   const navigate = useNavigate();
@@ -33,15 +33,6 @@ function Hero() {
             onClick={() => navigate("/register")}
           >
             Start Training <FaArrowRight style={{ marginLeft: "10px" }} />
-          </button>
-
-          <button
-            style={styles.btnSecondary}
-            onMouseOver={(e) => Object.assign(e.currentTarget.style, styles.btnSecondaryHover)}
-            onMouseOut={(e) => Object.assign(e.currentTarget.style, styles.btnSecondary)}
-          >
-            <div style={styles.playCircle}><FaPlay size={12} /></div>
-            Watch Story
           </button>
         </div>
 
@@ -179,34 +170,7 @@ const styles = {
     background: "#ff8452",
     transform: "translateY(-2px)",
   },
-  btnSecondary: {
-    padding: "18px 36px",
-    background: "rgba(255, 255, 255, 0.05)",
-    color: "#fff",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
-    borderRadius: "12px",
-    fontSize: "18px",
-    fontWeight: "700",
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    backdropFilter: "blur(10px)",
-  },
-  btnSecondaryHover: {
-    background: "rgba(255, 255, 255, 0.1)",
-    borderColor: "rgba(255, 255, 255, 0.2)",
-  },
-  playCircle: {
-    width: "32px",
-    height: "32px",
-    borderRadius: "50%",
-    backgroundColor: "#ff6b35",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingLeft: "2px",
-  },
+
   stats: {
     display: "flex",
     alignItems: "center",

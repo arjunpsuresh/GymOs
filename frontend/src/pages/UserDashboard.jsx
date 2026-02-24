@@ -79,14 +79,30 @@ const UserDashboard = () => {
       console.log("🎟️ Enrollments from API:", dashData.enrollments);
 
       const enrollments = dashData.enrollments || [];
+      const bookings = dashData.upcoming_bookings || [];
+
       if (enrollments.length > 0) {
         setHasAnyEnrollment(true);
         setActiveEnrollment(enrollments[0]);
         console.log("✅ Enrollment found, setting activeEnrollment:", enrollments[0]);
+      } else if (bookings.length > 0) {
+        // 🛡️ Virtual Enrollment for Class-only members
+        const virtualEnrollment = {
+          id: `class-${bookings[0].id}`,
+          program_name: bookings[0].class_name,
+          staff_username: bookings[0].instructor_name,
+          staff_profile_picture: null, // Optional: add if available in booking serializer
+          is_active: true,
+          end_date: bookings[0].class_end_date,
+          is_present_today: false // Basic fallback
+        };
+        setHasAnyEnrollment(true);
+        setActiveEnrollment(virtualEnrollment);
+        console.log("🎟️ Class booking found, setting virtual enrollment:", virtualEnrollment);
       } else {
         setHasAnyEnrollment(false);
         setActiveEnrollment(null);
-        console.log("❌ No enrollments found in API response.");
+        console.log("❌ No enrollments or bookings found.");
       }
 
       setProfile(dashData.profile);
@@ -97,7 +113,7 @@ const UserDashboard = () => {
         });
       }
       setWallet({ balance: dashData.wallet_balance });
-      setBookedClasses(dashData.upcoming_bookings);
+      setBookedClasses(bookings);
       setNotifications(dashData.notifications);
 
       // Fetch specialized/dynamic data still separate
